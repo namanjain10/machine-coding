@@ -7,12 +7,12 @@ import java.util.UUID;
 public class Game {
     private final String id;
     private final Board board;
-    private String nextPlayerChance;
+    private String currentPlayerChance;
     private GameState gameState = GameState.IN_PROGRESS;
 
     public Game() {
         this.id = UUID.randomUUID().toString();
-        this.nextPlayerChance = null;
+        this.currentPlayerChance = null;
         this.board = BoardUtil.getDefaultBoard();
     }
 
@@ -20,8 +20,8 @@ public class Game {
         return id;
     }
 
-    public String getNextPlayerChance() {
-        return nextPlayerChance;
+    public String getCurrentPlayerChance() {
+        return currentPlayerChance;
     }
 
     public Board getBoard() {
@@ -36,16 +36,15 @@ public class Game {
         this.gameState = gameState;
     }
 
-    public void setNextPlayerChance(String nextPlayerChance) {
-        this.nextPlayerChance = nextPlayerChance;
+    public void setCurrentPlayerChance(String currentPlayerChance) {
+        this.currentPlayerChance = currentPlayerChance;
     }
 
     @Override
     public String toString() {
-        return "Game{" +
+        return "{" +
                 "id='" + id + '\'' +
-                ", board=" + board +
-                ", nextPlayerChance='" + nextPlayerChance + '\'' +
+                ",\n currentPlayerChance='" + currentPlayerChance + '\'' +
                 ", gameState=" + gameState +
                 '}';
     }

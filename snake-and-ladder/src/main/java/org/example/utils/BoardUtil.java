@@ -1,7 +1,6 @@
 package org.example.utils;
 
 import org.example.models.Board;
-import org.example.models.BoardEntity;
 import org.example.models.Ladder;
 import org.example.models.Snake;
 
@@ -14,8 +13,26 @@ public class BoardUtil {
 
     public static Board getDefaultBoard() {
         var board = new Board(100);
-        board.setSnakes(List.of(new Snake(40, 12), new Snake(22, 9), new Snake(63, 51)));
-        board.setLadders(List.of(new Ladder(4, 15), new Ladder(19, 38)));
+        board.setSnakes(
+                List.of(new Snake(23, 3),
+                        new Snake(30, 10),
+                        new Snake(39, 20),
+                        new Snake(47, 26),
+                        new Snake(56, 36),
+                        new Snake(71, 9),
+                        new Snake(78, 24),
+                        new Snake(86, 66),
+                        new Snake(98, 79)));
+        board.setLadders(
+                List.of(new Ladder(13, 27),
+                        new Ladder(16, 67),
+                        new Ladder(28, 32),
+                        new Ladder(33, 49),
+                        new Ladder(42, 63),
+                        new Ladder(53, 87),
+                        new Ladder(62, 80),
+                        new Ladder(72, 90),
+                        new Ladder(85, 95)));
         return board;
     }
 
@@ -25,12 +42,20 @@ public class BoardUtil {
                 .filter(snake -> snake.getStart() == finalPosition)
                 .findAny();
         if (snakeFound.isPresent()) {
-            return snakeFound.get()
+            var end = snakeFound.get()
                     .getEnd();
+            System.out.println("Found snake at " + finalPosition + " sliding to " + end);
+            return end;
         }
         var ladderFound = board.getLadders().stream()
                 .filter(ladder -> ladder.getStart() == finalPosition)
                 .findAny();
-        return ladderFound.map(BoardEntity::getEnd).orElse(finalPosition);
+        if (ladderFound.isPresent()) {
+            var end = ladderFound.get()
+                    .getEnd();
+            System.out.println("Found ladder at " + finalPosition + " moving up to " + end);
+            return end;
+        }
+        return finalPosition;
     }
 }

@@ -67,7 +67,7 @@ public class GamePlayExecutor {
         if (!GameState.IN_PROGRESS.equals(game.getGameState())) {
             throw new IllegalArgumentException("Game is not in progress!!");
         }
-        if (!Objects.equals(game.getNextPlayerChance(), player.getId())) {
+        if (!Objects.equals(game.getCurrentPlayerChance(), player.getId())) {
             throw new IllegalArgumentException("Player " + player.getId() + " is not having his turn currently!!");
         }
     }
@@ -78,7 +78,7 @@ public class GamePlayExecutor {
         validateMove(player, game);
         var finalPosition = deduceFinalPosition(player, game, playerTurn);
         checkIfGameIsOver(player, game, finalPosition);
-        updatePlayerPosition(player, game.getId(), finalPosition);
+        updatePlayerPosition(player, game, finalPosition);
     }
 
     private int deduceFinalPosition(Player player,
@@ -93,15 +93,22 @@ public class GamePlayExecutor {
                                    int finalPosition) {
         if (finalPosition == game.getBoard()
                 .getMaxNumber()) {
+            System.out.println("Game is over!! player " + player.getId() + " won!!");
             game.setGameState(GameState.COMPLETED);
             gameService.update(game);
         }
     }
 
     private void updatePlayerPosition(Player player,
-                                      String gameId,
+                                      Game game,
                                       int finalPosition) {
+        var lastBoardNumber = game.getBoard()
+                .getMaxNumber();
+        if (finalPosition > lastBoardNumber) {
+            System.out.println("Player " + player.getId() + " can't move last block of the board!!");
+            return;
+        }
         player.setPosition(finalPosition);
-        playerService.updatePlayer(gameId, player);
+        playerService.updatePlayer(game.getId(), player);
     }
 }

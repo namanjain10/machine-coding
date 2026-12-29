@@ -50,10 +50,9 @@ public class Board {
 
     @Override
     public String toString() {
-        return "Board{" +
-                "maxNumber=" + maxNumber +
-                ",\n snakes=" + snakes +
+        return "Board{" + maxNumber +
+                ",snakes=" + snakes +
                 ",\n ladders=" + ladders +
-                '}';
+                "}\n";
     }
 }

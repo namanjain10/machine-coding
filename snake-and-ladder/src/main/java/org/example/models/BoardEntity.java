@@ -24,9 +24,8 @@ public abstract class BoardEntity {
 
     @Override
     public String toString() {
-        return "BoardEntity{" +
-                "start=" + start +
-                ", end=" + end +
+        return "{" + start +
+                "," + end +
                 '}';
     }
 }

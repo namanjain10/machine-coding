@@ -16,6 +16,6 @@ public class Snake extends BoardEntity {
 
     @Override
     public String toString() {
-        return "Snake{" + super.toString() + "}\n";
+        return "Snake" + super.toString();
     }
 }

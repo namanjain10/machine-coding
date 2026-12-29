@@ -54,10 +54,9 @@ public class Player {
 
     @Override
     public String toString() {
-        return "Player{" +
+        return "{" +
                 "id='" + id + '\'' +
                 ", name='" + name + '\'' +
-                ", gameId='" + gameId + '\'' +
                 ", color=" + color +
                 ", position=" + position +
                 '}' + '\n';

@@ -16,6 +16,6 @@ public class Ladder extends BoardEntity {
 
     @Override
     public String toString() {
-        return "Ladder{" + super.toString() + "}\n";
+        return "Ladder" + super.toString();
     }
 }

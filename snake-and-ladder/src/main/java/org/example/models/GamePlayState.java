@@ -45,7 +45,7 @@ public class GamePlayState {
         return "GamePlayState{" +
                 "game=" + game +
                 ",\n players=" + players +
-                ",\n winnerPlayer='" + winnerPlayer + '\'' +
+                ", winnerPlayer='" + winnerPlayer + '\'' +
                 '}';
     }
 }

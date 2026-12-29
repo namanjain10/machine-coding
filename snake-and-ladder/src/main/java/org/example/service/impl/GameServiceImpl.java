@@ -4,6 +4,7 @@ import org.example.dao.GameRepository;
 import org.example.models.Game;
 import org.example.service.GameService;
 import org.example.service.PlayerService;
+import org.example.strategy.PlayerTurnAssignmentStrategy;
 
 public class GameServiceImpl implements GameService {
 
@@ -11,20 +12,23 @@ public class GameServiceImpl implements GameService {
 
     private final GameRepository gameRepository;
     private final PlayerService playerService;
+    private final PlayerTurnAssignmentStrategy playerTurnAssignmentStrategy;
 
     public GameServiceImpl(final GameRepository gameRepository,
-                           final PlayerService playerService) {
+                           final PlayerService playerService,
+                           final PlayerTurnAssignmentStrategy playerTurnAssignmentStrategy) {
         this.gameRepository = gameRepository;
         this.playerService = playerService;
+        this.playerTurnAssignmentStrategy = playerTurnAssignmentStrategy;
     }
 
     @Override
     public Game init() {
         var newGame = new Game();
         gameRepository.save(newGame);
+        playerService.createPlayers(newGame.getId(), NUM_PLAYERS);
 
-        var players = playerService.createPlayers(newGame.getId(), NUM_PLAYERS);
-
+        setNextPlayerForGame(newGame.getId());
         return newGame;
     }
 
@@ -46,6 +50,14 @@ public class GameServiceImpl implements GameService {
     public void setNextPlayerForGame(String gameId) {
         var game = get(gameId);
         var players = playerService.getPlayersForGame(gameId);
+        var currentPlayer = game.getCurrentPlayerChance();
 
+        if (currentPlayer == null && !players.isEmpty()) {
+            game.setCurrentPlayerChance(players.getFirst()
+                    .getId());
+        } else {
+            game.setCurrentPlayerChance(playerTurnAssignmentStrategy.getNextPlayer(currentPlayer, players));
+        }
+        update(game);
     }
 }
