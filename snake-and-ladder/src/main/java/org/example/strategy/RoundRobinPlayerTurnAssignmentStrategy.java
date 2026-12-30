@@ -9,6 +9,13 @@ public class RoundRobinPlayerTurnAssignmentStrategy implements PlayerTurnAssignm
     @Override
     public String getNextPlayer(String currentPlayer,
                                 List<Player> players) {
+        if (players == null || players.isEmpty()) {
+            return null;
+        }
+        if (currentPlayer == null) {
+            return players.getFirst()
+                    .getId();
+        }
         var currentPlayerIndex = 0;
         for (int i=0; i<players.size(); i++) {
             if (players.get(i)

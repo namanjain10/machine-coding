@@ -25,6 +25,10 @@ public class InMemoryGameRepository implements GameRepository {
 
     @Override
     public void update(Game game) {
+        var oldGame = get(game.getId());
+        if (oldGame == null) {
+            throw new IllegalArgumentException("Game with id " + game.getId() + " does not exist");
+        }
         games.put(game.getId(), game);
     }
 }

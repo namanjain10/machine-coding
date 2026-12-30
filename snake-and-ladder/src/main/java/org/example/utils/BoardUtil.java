@@ -6,6 +6,8 @@ import org.example.models.Snake;
 
 import java.util.List;
 
+import static org.example.utils.CollectionUtils.nullSafeList;
+
 public class BoardUtil {
 
     private BoardUtil() {
@@ -22,10 +24,11 @@ public class BoardUtil {
                         new Snake(71, 9),
                         new Snake(78, 24),
                         new Snake(86, 66),
+                        new Snake(92, 37),
                         new Snake(98, 79)));
         board.setLadders(
                 List.of(new Ladder(13, 27),
-                        new Ladder(16, 67),
+                        new Ladder(16, 46),
                         new Ladder(28, 32),
                         new Ladder(33, 49),
                         new Ladder(42, 63),
@@ -36,9 +39,12 @@ public class BoardUtil {
         return board;
     }
 
-    public static int checkIfSnakeOrLadderIsThere(Board board,
-                                                  int finalPosition) {
-        var snakeFound = board.getSnakes().stream()
+    public static int updatePositionIfSnakeOrLadderEmerges(Board board,
+                                                           int finalPosition) {
+        if (board == null) {
+            return finalPosition;
+        }
+        var snakeFound = nullSafeList(board.getSnakes()).stream()
                 .filter(snake -> snake.getStart() == finalPosition)
                 .findAny();
         if (snakeFound.isPresent()) {
@@ -47,7 +53,7 @@ public class BoardUtil {
             System.out.println("Found snake at " + finalPosition + " sliding to " + end);
             return end;
         }
-        var ladderFound = board.getLadders().stream()
+        var ladderFound = nullSafeList(board.getLadders()).stream()
                 .filter(ladder -> ladder.getStart() == finalPosition)
                 .findAny();
         if (ladderFound.isPresent()) {

@@ -49,15 +49,13 @@ public class GameServiceImpl implements GameService {
     @Override
     public void setNextPlayerForGame(String gameId) {
         var game = get(gameId);
+        if (game == null) {
+            throw new IllegalArgumentException("Game does not exist");
+        }
         var players = playerService.getPlayersForGame(gameId);
         var currentPlayer = game.getCurrentPlayerChance();
 
-        if (currentPlayer == null && !players.isEmpty()) {
-            game.setCurrentPlayerChance(players.getFirst()
-                    .getId());
-        } else {
-            game.setCurrentPlayerChance(playerTurnAssignmentStrategy.getNextPlayer(currentPlayer, players));
-        }
+        game.setCurrentPlayerChance(playerTurnAssignmentStrategy.getNextPlayer(currentPlayer, players));
         update(game);
     }
 }

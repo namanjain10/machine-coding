@@ -4,6 +4,7 @@ import org.example.models.*;
 import org.example.service.GameService;
 import org.example.service.PlayerService;
 import org.example.utils.BoardUtil;
+import org.example.utils.CollectionUtils;
 
 import java.util.List;
 import java.util.Objects;
@@ -13,8 +14,8 @@ public class GamePlayExecutor {
     private final GameService gameService;
     private final PlayerService playerService;
 
-    public GamePlayExecutor(GameService gameService,
-                            PlayerService playerService) {
+    public GamePlayExecutor(final GameService gameService,
+                            final PlayerService playerService) {
         this.gameService = gameService;
         this.playerService = playerService;
     }
@@ -27,11 +28,17 @@ public class GamePlayExecutor {
 
     public GamePlayState getCurrentPlayStateForGame(String gameId) {
         var game = gameService.get(gameId);
-        var players = playerService.getPlayersForGame(game.getId());
+        if (Objects.isNull(game)) {
+            throw new IllegalArgumentException("Game not found");
+        }
+        var players = playerService.getPlayersForGame(gameId);
         return new GamePlayState(game, players);
     }
 
     public GamePlayState executePlayerTurn(PlayerTurn playerTurn) {
+        if (Objects.isNull(playerTurn)) {
+            throw new IllegalArgumentException("Player turn should not be null");
+        }
         var gameId = playerTurn.getGameId();
         var game = getGame(gameId);
         var players = playerService.getPlayersForGame(game.getId());
@@ -53,7 +60,7 @@ public class GamePlayExecutor {
 
     private Player getPlayer(List<Player> players,
                              String playerId) {
-        var validPlayer = players.stream()
+        var validPlayer = CollectionUtils.nullSafeList(players).stream()
                 .filter(player -> player.getId().equals(playerId))
                 .findAny();
         if (validPlayer.isEmpty()) {
@@ -85,7 +92,7 @@ public class GamePlayExecutor {
                                     Game game,
                                     PlayerTurn playerTurn) {
         int finalPosition = player.getPosition() + playerTurn.getDiceCount();
-        return BoardUtil.checkIfSnakeOrLadderIsThere(game.getBoard(), finalPosition);
+        return BoardUtil.updatePositionIfSnakeOrLadderEmerges(game.getBoard(), finalPosition);
     }
 
     private void checkIfGameIsOver(Player player,
