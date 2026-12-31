@@ -7,8 +7,8 @@ import org.example.models.GameState;
 import org.example.models.PlayerTurn;
 import org.example.service.impl.GameServiceImpl;
 import org.example.service.impl.PlayerServiceImpl;
-import org.example.service.impl.StandardRandomDice;
-import org.example.strategy.RoundRobinPlayerTurnAssignmentStrategy;
+import org.example.strategy.impl.StandardRandomDice;
+import org.example.strategy.impl.RoundRobinPlayerTurnAssignmentStrategy;
 
 public class Main {
 
@@ -32,8 +32,7 @@ public class Main {
             if (updatedGame.getGameState() == GameState.COMPLETED) {
                 break;
             }
-            var currentPlayerChance = gamePlayState.getGame()
-                    .getCurrentPlayerChance();
+            var currentPlayerChance = updatedGame.getCurrentPlayerChance();
             var diceResult = dice.roll();
 
             System.out.println("Turn: " + (step + 1) + " player: " + currentPlayerChance + " which got " + diceResult + '\n');

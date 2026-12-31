@@ -3,7 +3,6 @@ package org.example.executor;
 import org.example.models.*;
 import org.example.service.GameService;
 import org.example.service.PlayerService;
-import org.example.utils.BoardUtil;
 import org.example.utils.CollectionUtils;
 
 import java.util.List;
@@ -92,7 +91,11 @@ public class GamePlayExecutor {
                                     Game game,
                                     PlayerTurn playerTurn) {
         int finalPosition = player.getPosition() + playerTurn.getDiceCount();
-        return BoardUtil.updatePositionIfSnakeOrLadderEmerges(game.getBoard(), finalPosition);
+        var board = game.getBoard();
+        if (board == null) {
+            return finalPosition;
+        }
+        return board.getUpdatedPosition(finalPosition);
     }
 
     private void checkIfGameIsOver(Player player,

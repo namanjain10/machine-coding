@@ -9,7 +9,7 @@ public class Ladder extends BoardEntity {
 
     @Override
     void validate(int start, int end) {
-        if (start > end) {
+        if (start >= end) {
             throw new IllegalArgumentException("start should be smaller than end in case of a ladder");
         }
     }

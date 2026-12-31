@@ -1,6 +1,7 @@
-package org.example.strategy;
+package org.example.strategy.impl;
 
 import org.example.models.Player;
+import org.example.strategy.PlayerTurnAssignmentStrategy;
 
 import java.util.List;
 

@@ -45,7 +45,7 @@ public class PlayerServiceImpl implements PlayerService {
         if (existingPlayer.isEmpty()) {
             throw new IllegalArgumentException("Player with id " + player.getId() + " does not exist");
         }
-        playerRepository.addPlayer(gameId, player);
+        playerRepository.updatePlayer(gameId, player);
     }
 
     @Override
