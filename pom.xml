@@ -10,6 +10,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>snake-and-ladder</module>
+        <module>mini-splitwise</module>
     </modules>
 
     <properties>
