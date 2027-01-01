@@ -1,0 +1,73 @@
+Problem Statement: Design an Expense Splitter (Mini-Splitwise)
+Design and implement an in-memory, console-based Expense Splitter application in Java that allows users to record shared expenses, split them across participants using multiple strategies, and query net balances between users.
+
+Functional Requirements
+User Management
+
+Support registering users, each with a unique userId, name, and email.
+
+Reject duplicate user registrations.
+
+Expense Recording
+
+Support adding an expense with:
+
+A unique expenseId
+
+A description
+
+A paidBy user
+
+A total amount (positive decimal value, accurate to 2 decimal places)
+
+A list of participating users (splits)
+
+A splitType — one of EQUAL, EXACT, or PERCENT
+
+Support calculating shares accurately for each split type:
+
+EQUAL: Total amount is divided equally among all participants. Any rounding remainder (e.g., 100.00 / 3) must be handled deterministically so that the sum of all shares strictly equals the total amount.
+
+EXACT: Each participant specifies an exact amount owed.
+
+PERCENT: Each participant specifies a percentage of the total amount. Rounding remainders must be handled deterministically so that the sum of all shares strictly equals the total amount.
+
+Balance Tracking & Queries
+
+Maintain net pairwise balances between users so that debts offset automatically (e.g., if A owes B 50 and B owes A 30, the net state reflects only that A owes B 20).
+
+Support the following query commands:
+
+Show balance for a specific user: Print all non-zero balances involving that user (who owes whom and the exact amount), or a message indicating there are no balances.
+
+Show all balances: Print all non-zero pairwise balances across the system, or a message indicating there are no balances.
+
+Output
+
+Format monetary amounts consistently to 2 decimal places (e.g., UserA owes UserB: 250.00).
+
+Each net balance pair should be printed only once (do not print both A owes B: 50.00 and B owes A: -50.00).
+
+Input / Constraints & Validations
+Expense amount must be strictly greater than 0.
+
+The paidBy user and every participant in an expense must be registered users.
+
+An expense must have at least 1 participant.
+
+Duplicate participants within a single expense's split list must be rejected.
+
+For EXACT splits: every share must be non-negative, and the sum of all specified amounts must equal the total expense amount.
+
+For PERCENT splits: every percentage must be non-negative, and the sum of all percentages must equal 100.
+
+For query commands, querying an unregistered userId must raise a clear error/exception.
+
+If the paidBy user is also a participant in the expense, they must not end up owing money to themselves.
+
+Optional Extensions
+Settle Up: Add a command allowing a user to record a settlement payment to another user, updating the net balance accordingly.
+
+Groups: Support creating named groups with subsets of users and querying balances scoped to a specific group.
+
+Debt Simplification: Provide an operation to compute the minimum number of transactions required to settle all outstanding balances across the system.
